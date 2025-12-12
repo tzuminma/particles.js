@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>傳情畫意線上版</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header>
+      <h1>傳情畫意 Telestration</h1>
+      <p class="subtitle">多人共遊：最少 3 人，最多 8 人</p>
+    </header>
+
+    <main>
+      <section class="card" id="connection-card">
+        <h2>建立 / 加入房間</h2>
+        <label>
+          暱稱
+          <input id="player-name" type="text" maxlength="24" placeholder="輸入你的名字" />
+        </label>
+        <label>
+          房號
+          <input id="room-id" type="text" maxlength="12" placeholder="自訂或留空自動產生" />
+        </label>
+        <div class="actions">
+          <button id="join-btn">加入房間</button>
+        </div>
+        <p class="hint">第一位玩家將成為房主，可在至少三人時開局。</p>
+        <p class="status" id="connection-status"></p>
+      </section>
+
+      <section class="card" id="lobby-card" hidden>
+        <div class="card-header">
+          <div>
+            <h2>房間 <span id="room-label"></span></h2>
+            <p>玩家（<span id="player-count">0</span>/8）</p>
+          </div>
+          <button id="start-btn" class="primary" disabled>開始遊戲</button>
+        </div>
+        <ul id="player-list"></ul>
+      </section>
+
+      <section class="card" id="assignment-card" hidden>
+        <div class="card-header">
+          <div>
+            <h2>階段 <span id="step-label">0</span></h2>
+            <p id="assignment-label"></p>
+          </div>
+          <button id="leave-btn" class="ghost">離開</button>
+        </div>
+        <div id="previous-wrapper" class="info" hidden>
+          <h3>上一位玩家的作品</h3>
+          <div id="previous-content"></div>
+        </div>
+        <form id="entry-form">
+          <div id="text-entry" class="entry-block">
+            <label for="text-input">輸入你的敘述</label>
+            <textarea id="text-input" rows="4" placeholder="描述你看到的內容..." maxlength="280"></textarea>
+          </div>
+          <div id="draw-entry" class="entry-block" hidden>
+            <label>畫下你看到的內容</label>
+            <canvas id="draw-canvas" width="480" height="320"></canvas>
+            <div class="actions compact">
+              <button type="button" id="clear-canvas" class="ghost">清除畫布</button>
+            </div>
+          </div>
+          <button type="submit" class="primary" id="submit-btn">送出</button>
+        </form>
+        <p class="status" id="assignment-status"></p>
+      </section>
+
+      <section class="card" id="reveal-card" hidden>
+        <div class="card-header">
+          <h2>成果揭曉</h2>
+          <button id="play-again" class="ghost">回到大廳</button>
+        </div>
+        <div id="chains"></div>
+      </section>
+    </main>
+
+    <footer>
+      <p>即時同步需開啟同一台伺服器網址並共享房號。</p>
+    </footer>
+
+    <script src="client.js"></script>
+  </body>
+</html>

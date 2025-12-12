@@ -4,7 +4,8 @@
   "description": "A lightweight JavaScript library for creating particles",
   "homepage": "http://vincentgarreau.com/particles.js",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "start": "node server.js"
   },
   "repository": {
     "type": "git",
@@ -21,6 +22,10 @@
     "particles.js",
     "particles.min.js"
   ],
+  "dependencies": {
+    "express": "^4.19.2",
+    "ws": "^8.17.1"
+  },
   "bugs": {
     "url": "https://github.com/VincentGarreau/particles.js/issues"
   },
