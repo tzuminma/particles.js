@@ -241,3 +241,16 @@ meteor add newswim:particles
 ***Please use this host or your own to load particles.js on your projects***
 
 http://www.jsdelivr.com/#!particles.js
+
+-------------------------------
+
+### `Telestration Online Demo`
+
+This repository now includes a lightweight online version of the 傳情畫意 (Telestration) party game. It supports 3–8 players in real time with text prompts, drawing turns, and a final reveal. To try it locally:
+
+```bash
+npm install
+npm start
+```
+
+Then open `http://localhost:3000` in multiple browser windows, enter the same room code, and play together.
